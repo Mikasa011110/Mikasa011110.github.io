@@ -22,6 +22,7 @@ sections:
   research_experience: "Research experience"
   research_interests: "Research interests"
   selected_publications: "Selected publications"
+  latest_post: "Latest post"
   interests: "Outside the lab"
 actions:
   email: "Email"

@@ -1,15 +1,18 @@
 {% assign post_path = include.post.url | prepend: t.prefix %}
 {% assign local_post = site.pages | where: 'url', post_path | first | default: include.post %}
 {% assign post_link = local_post.url | relative_url %}
-<article class="entry">
+<article class="entry{% if include.latest %} chapter latest{% endif %}">
   {% if include.post.cover_image %}
     <a href="{{ post_link }}" tabindex="-1" aria-hidden="true">
-      <img src="{{ include.post.cover_image | relative_url }}" alt="">
+      <img src="{{ include.post.cover_image | relative_url }}" alt=""{% if include.latest %} loading="lazy"{% endif %}>
     </a>
   {% endif %}
   <div>
-    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: t.date_format }}</time>
-    <h2><a href="{{ post_link }}">{{ local_post.title | escape }}</a></h2>
+    <p class="byline">
+      {% if include.latest %}<span>{{ t.sections.latest_post }}</span>{% endif %}
+      <span><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: t.date_format }}</time></span>
+    </p>
+    <h2><a href="{{ post_link }}">{% include blog-title.html post=local_post %}</a></h2>
     <p>{{ local_post.summary }}</p>
     <a class="more" href="{{ post_link }}">{{ t.actions.read }} {% include icon.html name="right" %}</a>
   </div>

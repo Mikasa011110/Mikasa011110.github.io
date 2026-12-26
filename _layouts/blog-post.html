@@ -8,7 +8,7 @@ layout: default
   <a class="back" href="{{ '/blogs/' | prepend: t.prefix | relative_url }}">{% include icon.html name="left" %} {{ t.nav.blogs }}</a>
   <header>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: t.date_format }}</time>
-    <h1>{{ page.title | escape }}</h1>
+    <h1>{% include blog-title.html post=page %}</h1>
     {% if page.tags %}<p class="topics">{{ page.tags | join: ' · ' }}</p>{% endif %}
   </header>
   <div class="prose">{{ content }}</div>

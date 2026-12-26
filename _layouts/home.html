@@ -39,6 +39,11 @@ layout: default
   {% for pub in pubs limit:2 %}{% include publication-card.html pub=pub compact=true %}{% endfor %}
 </section>
 
+{% assign posts = site.pages | where: 'content_type', 'blog' | sort: 'date' | reverse %}
+{% for post in posts limit:1 %}
+  {% include blog-card.html post=post latest=true %}
+{% endfor %}
+
 <section class="chapter split">
   <h2>{{ t.sections.research_interests }}</h2>
   <div class="questions">
@@ -70,7 +75,7 @@ layout: default
     <p class="dates">{{ p.research_experience.period }} · {{ lab.institution }}</p>
     <p>{{ lab.description }}</p>
     <p>{% if lab.pi %}The lab is led by {{ lab.pi }}. {% endif %}{{ lab.thanks }}</p>
-    {% assign lab_posts = site.pages | where: 'content_type', 'blog' | where_exp: 'post', "post.tags contains 'CoRoLab'" | sort: 'date' | reverse %}
+    {% assign lab_posts = posts | where_exp: 'post', "post.tags contains 'CoRoLab'" %}
     {% for post in lab_posts limit:1 %}
       {% assign post_path = post.url | prepend: t.prefix %}
       {% assign local_post = site.pages | where: 'url', post_path | first | default: post %}

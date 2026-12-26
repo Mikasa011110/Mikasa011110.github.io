@@ -1,0 +1,7 @@
+{%- assign title = include.post.title -%}
+{%- assign cut = include.post.title_break -%}
+{%- if cut -%}
+  <span class="title-part">{{ title | slice: 0, cut | escape }}</span><span class="title-part">{{ title | slice: cut, title.size | escape }}</span>
+{%- else -%}
+  {{ title | escape }}
+{%- endif -%}

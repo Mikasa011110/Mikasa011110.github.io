@@ -297,8 +297,13 @@ figcaption { font: 500 1.52rem/1.2 var(--hand); text-align: center; margin-top: 
 .entry, .court-intro, .court { display: grid; align-items: center; column-gap: 7%; }
 .entry { grid-template-columns: 42% 1fr; padding-block: 46px; }
 .entry h2 { margin-block: 16px; font-size: clamp(2.2rem, 3.9vw, 3.4rem); }
+.title-part { display: inline-block; max-width: 100%; }
 .entry div:only-child { grid-column: 1 / -1; }
-.entry img { aspect-ratio: 4/3; object-fit: cover; }
+.entry img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.entry.latest { grid-template-columns: 25% 1fr; column-gap: 4%; }
+.latest time { color: inherit; font-weight: inherit; }
+.latest h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); margin-block: 12px; }
+.latest .more { margin-top: 14px; }
 .detail { max-width: 940px; margin: 52px auto; }
 .back { margin-bottom: 55px; color: var(--muted); }
 .detail h1 { margin: 16px 0 24px; font-size: clamp(2.4rem, 4.6vw, 3.9rem); letter-spacing: -.038em; text-wrap: pretty; }
@@ -313,7 +318,15 @@ figcaption { font: 500 1.52rem/1.2 var(--hand); text-align: center; margin-top: 
 .prose h2:not(:first-child) { margin-top: 1.5em; }
 .journal { max-width: 770px; }
 .journal header { border: 0; margin-bottom: 0; }
-.journal h1 { font-size: clamp(3.1rem, 5vw, 4.5rem); }
+.journal h1 { font-size: clamp(3.1rem, 5vw, 4.5rem); text-wrap: balance; }
+.journal .prose p { text-wrap: pretty; }
+.journal blockquote {
+  margin: 1.6em 0;
+  padding-left: 1.2em;
+  border-left: 2px solid var(--paint);
+  color: var(--ink);
+}
+.journal blockquote p + p { margin-top: .4em; }
 .journal img { width: 100%; }
 .journal p:has(> img), .photo-pair { margin-block: 2em; }
 .journal p:first-child { margin-top: 0; }
@@ -391,6 +404,7 @@ html:lang(zh) .album figcaption { font-size: clamp(.95rem, 1.7vw, 1.28rem); }
   .language { margin-right: 0; font-size: .89rem; }
   html:lang(zh) .album figcaption { font-size: clamp(.91rem, 4.4vw, 1.16rem); }
   html:lang(zh) .section-head h2 { font-size: 1.67rem; }
+  html:lang(zh) .entry h2 { font-size: clamp(1.7rem, 8.6vw, 2.2rem); }
   html:lang(zh) .paper :is(h2,h3) { text-wrap: pretty; }
   .intro { display: block; padding: 44px 0 51px; }
   .bio h1 { font-size: clamp(3.2rem, 13.5vw, 4.7rem); margin-bottom: 16px; }

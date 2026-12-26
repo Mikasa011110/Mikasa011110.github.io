@@ -24,6 +24,7 @@ sections:
   research_experience: "科研经历"
   research_interests: "研究兴趣"
   selected_publications: "精选论文"
+  latest_post: "最新博文"
   interests: "实验室之外"
 actions:
   email: "邮箱"

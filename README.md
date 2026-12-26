@@ -33,7 +33,9 @@ The list sorts by ascending `order`. The home page features the first two entrie
 
 ## Blog and volleyball
 
-Each blog entry lives in `blogs/<slug>/index.md` with its pictures in a sibling `pictures/` directory. Follow the front matter in `blogs/corolab-research-experience/index.md`. The blog index sorts by descending date. Use a site-relative path for the cover and relative paths for photos in the article.
+Each blog entry lives in `blogs/<slug>/index.md` with its pictures in a sibling `pictures/` directory. Follow the front matter in `blogs/corolab-research-experience/index.md`. The blog index sorts by descending date. The home page features the newest post below selected publications. Use a site-relative path for the cover and relative paths for photos in the article.
+
+For Chinese titles, the optional `title_break` field gives the number of characters in the first phrase. The title stays on one line when it fits and wraps between phrases on narrower screens.
 
 Edit the volleyball story in `volleyball/index.md` and `zh/volleyball/index.md`. Both use `_layouts/volleyball.html`. The Liverpool clip uses `volleyball/liverpool-web.mp4` and a poster in a 9∶16 frame. The home photo viewer also uses images from the lab post and the volleyball folder. Check `snapshots` before renaming those files.
 

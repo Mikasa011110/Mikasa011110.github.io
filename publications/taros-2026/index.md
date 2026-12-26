@@ -5,6 +5,8 @@ lang: en
 content_type: publication
 order: 1
 year: 2026
+illustration: "/assets/images/navigation.svg"
+short_venue: "TAROS 2026"
 title: "Depth-Aware Gating for Improved Termination Control in Object-Goal Navigation via Reinforcement Learning"
 authors: "Kanwei He, Zhegong Shangguan, Yiming Fu, Ziqi Ma, Ruidong Ma, Alessandro Di Nuovo, Angelo Cangelosi, and Fangjun Li"
 venue: "Towards Autonomous Robotic Systems (TAROS 2026)"

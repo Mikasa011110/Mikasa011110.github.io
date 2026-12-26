@@ -1,17 +1,5 @@
-# Profile photo
+# Profile portrait
 
-1. Put your real portrait here, e.g. `profile.jpg`.
-2. Open `_data/profile.yml`.
-3. Change:
+The `photo` field in `_data/profile.yml` points to the fallback portrait. It appears if the `snapshots` list is empty. Use a square crop with the face near the centre.
 
-```yml
-photo: "/assets/images/profile/profile-placeholder.svg"
-```
-
-to:
-
-```yml
-photo: "/assets/images/profile/profile.jpg"
-```
-
-A portrait around 1200×1500 px works well. Use a simple background and keep your face near the upper-middle of the frame.
+To use a portrait in the photo viewer, add it to `snapshots` with an image path, alternative text and caption. The first photo appears by default.

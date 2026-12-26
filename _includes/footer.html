@@ -1,6 +1,5 @@
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p>© {{ 'now' | date: '%Y' }} {{ site.data.profile.name }}.</p>
-    <p class="footer-note">Embodied AI · Robotics · Robot Learning</p>
-  </div>
+<footer class="wrap colophon">
+  <span>© {{ 'now' | date: '%Y' }} {{ site.data.profile.name }}</span>
+  <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
+  <a href="#top">Back to top {% include icon.html name="up" %}</a>
 </footer>

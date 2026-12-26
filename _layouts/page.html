@@ -1,13 +1,11 @@
 ---
 layout: default
 ---
-<section class="page-hero">
-  <div class="container narrow">
-    {% if page.kicker %}<p class="section-kicker">{{ page.kicker }}</p>{% endif %}
-    <h1>{{ page.title }}</h1>
-    {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
-  </div>
-</section>
-<section class="section page-content-section">
-  <div class="container narrow prose">{{ content }}</div>
-</section>
+<article class="detail">
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.kicker %}<h2>{{ page.kicker }}</h2>{% endif %}
+    {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

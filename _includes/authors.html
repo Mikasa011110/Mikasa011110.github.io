@@ -1,0 +1,3 @@
+{% assign author_name = site.data.profile.name | escape %}
+{% capture emphasis %}<strong>{{ author_name }}</strong>{% endcapture %}
+<p class="authors">{{ include.authors | escape | replace: author_name, emphasis }}</p>

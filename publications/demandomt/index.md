@@ -5,6 +5,8 @@ lang: en
 content_type: publication
 order: 3
 year: 2026
+illustration: "/assets/images/demand.svg"
+short_venue: "Advanced Robotics"
 title: "DemandOMT: Vision–Language-Model-Guided Object Navigation from Implicit Human Demands"
 authors: "Kanwei He, Zhegong Shangguan, Yiming Fu, Youran Li, Angelo Cangelosi, and Fangjun Li"
 venue: "Advanced Robotics"
@@ -19,7 +21,3 @@ benchmark_url: "https://github.com/Mikasa011110/DemandOMT"
 **DemandOMT** studies a simple question: can a robot navigate from what a person *needs*, rather than from an explicitly named object?
 
 The framework uses a vision-language model to infer an object goal from an implicit human demand and visual observations, then passes the predicted goal to a learned object-navigation policy. The work also examines grounding errors, candidate constraints, and termination behaviour in the end-to-end pipeline.
-
-## Resources
-
-The code and benchmark are linked above.

@@ -1,17 +1,12 @@
 ---
 layout: default
 ---
-<article class="blog-post-page">
-  <section class="page-hero blog-post-hero">
-    <div class="container narrow">
-      <a class="back-link" href="{{ '/blogs/' | relative_url }}">← Blogs</a>
-      <p class="eyebrow">{{ page.date | date: "%B %-d, %Y" }}</p>
-      <h1>{{ page.title }}</h1>
-      <p class="page-lead">{{ page.summary }}</p>
-      {% if page.tags %}<div class="tag-row hero-tags">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>{% endif %}
-    </div>
-  </section>
-  <section class="section">
-    <div class="container narrow prose blog-prose">{{ content }}</div>
-  </section>
+<article class="detail journal">
+  <a class="back" href="{{ '/blogs/' | relative_url }}">{% include icon.html name="left" %} Blog</a>
+  <header>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.tags %}<p class="topics">{{ page.tags | join: ' · ' }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
 </article>

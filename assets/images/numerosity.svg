@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" width="360" height="230">
+  <defs>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14V0H14" fill="none" stroke="#7e9694" stroke-width=".55"/>
+    </pattern>
+    <pattern id="shade" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V4" stroke="#3e585c"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#e0e9e8" d="M0 0H360V230H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V230H0Z"/>
+  <g stroke="#293839" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-13 100 122)">
+      <rect x="30" y="53" width="108" height="115" fill="url(#shade)"/>
+      <rect x="25" y="48" width="108" height="115" fill="#fcf9ee"/>
+      <circle cx="45" cy="82" r="9" fill="#556f79"/>
+      <circle cx="98" cy="66" r="8" fill="#556f79"/>
+      <circle cx="40" cy="143" r="5" fill="#556f79"/>
+    </g>
+    <g transform="rotate(10 102 122)">
+      <rect x="56" y="75" width="110" height="115" fill="url(#shade)"/>
+      <rect x="52" y="70" width="110" height="115" fill="#fffdf4"/>
+      <g fill="#c75439">
+        <circle cx="77" cy="100" r="10"/>
+        <circle cx="117" cy="90" r="6"/>
+        <circle cx="138" cy="124" r="11"/>
+        <circle cx="102" cy="128" r="7"/>
+        <circle cx="78" cy="164" r="8"/>
+        <circle cx="126" cy="159" r="6"/>
+      </g>
+    </g>
+    <!-- The model sees a set of dots -->
+    <g fill="none" stroke-width="1.45" stroke-dasharray="4 5">
+      <path d="m176 89 57 45-63 25M174 124l51 10"/>
+    </g>
+    <g fill="#fdfbf1">
+      <path d="M208 137q54-68 121-8-57 60-121 8Z"/>
+      <path d="M212 121q47-53 111-5m-103 38q48 28 95-4" fill="none" stroke-width="1.4"/>
+      <circle cx="263" cy="133" r="21" fill="#74959e"/>
+      <circle cx="258" cy="132" r="12" fill="#293839"/>
+      <circle cx="263" cy="125" r="4.5" stroke="none"/>
+      <path d="M233 63q-8-34 38-39c38-4 53 17 41 41-7 13-27 17-48 14l-13 12 1-15q-14-3-19-13Z"/>
+    </g>
+    <path d="M281 38c-12 0-21 25-11 28 12 3 18-21 0-12" fill="none" stroke="#b84330" stroke-width="4"/>
+    <path d="M184 44l8 8m1-18 7 15m8-15 1 12M294 179l5 10m6-16 10 10" fill="none"/>
+  </g>
+  <path d="M0 0H360V230H0Z" filter="url(#grain)" opacity=".12"/>
+</svg>

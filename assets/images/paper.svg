@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+  <filter id="paper" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".095"/></feComponentTransfer>
+  </filter>
+  <path fill="#fff" d="M0 0h180v180H0z" filter="url(#paper)"/>
+</svg>

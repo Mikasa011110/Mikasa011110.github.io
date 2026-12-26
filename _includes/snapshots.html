@@ -1,0 +1,24 @@
+<div class="album" aria-label="Personal photos" role="group" data-album>
+  <svg class="rays" aria-hidden="true" viewBox="0 0 55 51" fill="currentColor">
+    <path d="M47 23Q35 -1 41 1Q45 -1 49 22Q49 28 47 23ZM32 31Q4 13 10 10Q14 7 34 29Q36 34 32 31ZM24 45Q-1 44 1 39Q3 35 25 43Q29 46 24 45Z"/>
+  </svg>
+  <div class="prints" aria-live="polite" aria-atomic="true">
+    {% for shot in p.snapshots %}
+      <figure{% unless forloop.first %} hidden{% endunless %}>
+        <img src="{{ shot.src | relative_url }}" alt="{{ shot.alt | escape }}" style="object-position: {{ shot.position }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        <figcaption>{{ shot.caption }}</figcaption>
+      </figure>
+    {% else %}
+      <figure>
+        <img src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}" fetchpriority="high">
+        <figcaption>{{ p.location }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  {% if p.snapshots.size > 1 %}
+    <div class="photo-controls" hidden>
+      <button type="button" aria-label="Previous photo" data-step="-1">{% include icon.html name="left" %}</button>
+      <button type="button" aria-label="Next photo" data-step="1">{% include icon.html name="right" %}</button>
+    </div>
+  {% endif %}
+</div>

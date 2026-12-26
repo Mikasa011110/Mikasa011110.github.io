@@ -1,162 +1,36 @@
-# Kanwei He — GitHub Pages academic website
+# Kanwei He
 
-A maintainable, English-first academic website for GitHub Pages. It uses **Jekyll**, which GitHub Pages builds natively, so shared layouts and automatic publication/blog indexes work without a JavaScript framework.
+Personal research website built with Jekyll for GitHub Pages. All fonts, illustrations, styles and scripts are local. Building the site requires no Node installation or third-party Jekyll plugins.
 
-## 1. Directory structure
+## Local preview
 
-```text
-.
-├── index.md                         # Home (root index is required by GitHub Pages)
-├── _config.yml
-├── _data/
-│   ├── profile.yml                  # Edit personal information here
-│   └── i18n/
-│       └── en.yml                   # English UI strings
-├── _includes/                       # Shared header/footer/cards
-├── _layouts/                        # Shared page templates
-├── assets/
-│   ├── css/main.css                 # One global stylesheet
-│   ├── js/main.js
-│   ├── files/Kanwei_He_CV.pdf
-│   └── images/profile/
-├── publications/
-│   ├── index.md                     # Auto-generated list
-│   ├── taros-2026/index.md          # One publication = one folder
-│   ├── numerosityvlm-eccv-2026/index.md
-│   └── demandomt/index.md
-└── blogs/
-    ├── index.md                     # Auto-generated list
-    └── corolab-research-experience/
-        ├── index.md                 # One blog = one folder
-        └── pictures/                # Images only for this blog
-```
+From the repository root, with Jekyll installed, run `jekyll serve` and open [the local site](http://localhost:4000/). Run `jekyll build --safe` to generate the static files in `_site/`.
 
-## 2. First things to edit
+## Home page
 
-Open `_data/profile.yml` and update:
+- `_data/profile.yml` contains the names, contact links, PhD notice, photos, education, research interests and lab experience. Set `phd_notice` to an empty string to hide the notice.
+- The first entry in `snapshots` is the opening photograph. Each entry has a site-relative `src`, descriptive `alt`, a short `caption` and an optional CSS `position` to adjust the crop. If there are no entries, the portrait in `photo` is used.
+- `_layouts/home.html` contains the introduction and the links to the lab and volleyball stories. The research experience section automatically links to the newest blog entry tagged `CoRoLab`.
+- `_data/i18n/en.yml` controls navigation labels and shared home page text. The keys `publications`, `blogs` and `volleyball` match their URL paths.
 
-- `google_scholar`
-- `github` if needed
-- `email`
-- `location`
-- wording of the 2027 PhD notice
+## Publications
 
-Replace the portrait placeholder as described in `assets/images/profile/README.md`.
+Copy a folder under `publications/`, give it a new slug, then edit `index.md`. Keep the fields `layout: publication`, `nav: publications`, `lang: en` and `content_type: publication`.
 
-Also update `_config.yml`:
+The list sorts by ascending `order`. The home page features the first two entries. Set `year`, `title`, `authors`, `venue`, `status` and `summary` in the front matter. Write the overview in Markdown beneath it.
 
-```yml
-url: "https://YOUR_GITHUB_USERNAME.github.io"
-```
+- `short_venue` is optional and overrides the long venue name in lists.
+- `illustration` is optional. The existing drawings in `assets/images/` use a 360 × 230 viewBox.
+- Set `paper_url`, `code_url` and `benchmark_url` only when a resource is available. A shared code and benchmark URL appears as one link.
 
-## 3. Add a new publication
+## Blog and volleyball
 
-Copy an existing publication folder, for example:
+Each blog entry lives in `blogs/<slug>/index.md` with its pictures in a sibling `pictures/` directory. Follow the front matter in `blogs/corolab-research-experience/index.md`. The blog index sorts by descending date. Use a site-relative path for the cover and relative paths for photos in the article.
 
-```text
-publications/taros-2026/
-```
+The volleyball story lives in `_layouts/volleyball.html`. The Liverpool clip uses `volleyball/liverpool-web.mp4` and a poster in a 9∶16 frame. The home photo viewer also uses images from the lab post and the volleyball folder. Check `snapshots` before renaming those files.
 
-to:
+## Design
 
-```text
-publications/my-new-paper/
-```
+Shared templates live under `_layouts/` and `_includes/`. Edit the colour palette, typography and responsive rules in `assets/css/main.css`. The local Newsreader, DM Sans and Caveat files use the SIL Open Font License. Their license files are in `assets/fonts/`.
 
-Then edit only `publications/my-new-paper/index.md`.
-
-Required front matter:
-
-```yml
----
-layout: publication
-nav: publications
-lang: en
-content_type: publication
-order: 4
-year: 2027
-title: "Paper title"
-authors: "Author A, Kanwei He, Author B"
-venue: "Conference / Journal"
-status: "Accepted"
-summary: "One-sentence summary."
-paper_url: "https://..."
-code_url: "https://..."
----
-```
-
-The Publications page automatically discovers it. No index HTML needs to be edited.
-
-## 4. Add a new blog
-
-Copy:
-
-```text
-blogs/corolab-research-experience/
-```
-
-to a new folder, for example:
-
-```text
-blogs/icra-2027/
-```
-
-Keep the structure:
-
-```text
-blogs/icra-2027/
-├── index.md
-└── pictures/
-    ├── cover.jpg
-    ├── 01.jpg
-    └── 02.jpg
-```
-
-Edit the metadata in `index.md`, then write the blog in Markdown. Images can be embedded with relative paths:
-
-```md
-![Robot demo](pictures/01.jpg)
-```
-
-The Blogs page automatically discovers the post.
-
-## 5. Add Chinese later
-
-The site is already prepared for a second language:
-
-1. Create `_data/i18n/zh.yml` based on `en.yml`.
-2. Create a `/zh/` folder for Chinese pages.
-3. Set `lang: zh` in their front matter.
-4. Reuse the same layouts, CSS, publications/assets where appropriate.
-
-This keeps English and Chinese content separated while sharing the visual system.
-
-## 6. Deploy to GitHub Pages
-
-For a user site, create the public repository:
-
-```text
-YOUR_GITHUB_USERNAME.github.io
-```
-
-Upload the **contents of this folder** to the repository root. In GitHub:
-
-**Settings → Pages → Build and deployment → Deploy from a branch → main / root**
-
-GitHub Pages will run Jekyll automatically.
-
-## 7. Design principles
-
-- English-first academic homepage
-- Minimal, spacious, research-focused layout
-- No external CSS/JS dependencies
-- One source of truth for profile information
-- One folder per publication
-- One folder + `pictures/` per blog
-- Shared header/footer/layouts
-- Responsive mobile layout
-- Light/dark theme
-- Future Chinese version supported without redesigning the site
-
-### Volleyball video
-The Liverpool volleyball clip is encoded as H.264/AAC with `faststart` for broad browser compatibility. It is intentionally displayed as a 9:16 portrait clip rather than stretched into a landscape frame.
+JavaScript in `assets/js/main.js` adds the theme switcher, mobile menu and photo controls. With JavaScript off, the navigation and first photograph remain visible.

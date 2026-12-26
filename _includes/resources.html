@@ -1,0 +1,9 @@
+{% if include.pub.paper_url and include.pub.paper_url != '#' %}
+  <a href="{{ include.pub.paper_url | escape }}" target="_blank" rel="noopener">Paper {% include icon.html name="external" %}</a>
+{% endif %}
+{% if include.pub.code_url and include.pub.code_url != '#' %}
+  <a href="{{ include.pub.code_url | escape }}" target="_blank" rel="noopener">Code{% if include.pub.benchmark_url == include.pub.code_url %} &amp; benchmark{% endif %} {% include icon.html name="external" %}</a>
+{% endif %}
+{% if include.pub.benchmark_url and include.pub.benchmark_url != '#' and include.pub.benchmark_url != include.pub.code_url %}
+  <a href="{{ include.pub.benchmark_url | escape }}" target="_blank" rel="noopener">Benchmark {% include icon.html name="external" %}</a>
+{% endif %}

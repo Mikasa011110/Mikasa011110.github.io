@@ -1,15 +1,27 @@
-<article class="publication-card">
-  <div class="publication-meta-row">
-    <span class="publication-year">{{ include.pub.year }}</span>
-    {% if include.pub.status %}<span class="status-badge">{{ include.pub.status }}</span>{% endif %}
-  </div>
-  <h3><a href="{{ include.pub.url | relative_url }}">{{ include.pub.title }}</a></h3>
-  <p class="publication-authors">{{ include.pub.authors }}</p>
-  <p class="publication-venue">{{ include.pub.venue }}</p>
-  {% if include.pub.summary %}<p class="publication-summary">{{ include.pub.summary }}</p>{% endif %}
-  <div class="text-links">
-    <a href="{{ include.pub.url | relative_url }}">Details →</a>
-    {% if include.pub.paper_url and include.pub.paper_url != '#' %}<a href="{{ include.pub.paper_url }}" target="_blank" rel="noopener">Paper ↗</a>{% endif %}
-    {% if include.pub.code_url and include.pub.code_url != '#' %}<a href="{{ include.pub.code_url }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
+{% assign publication = include.pub %}
+<article class="paper{% if include.compact %} compact{% endif %}">
+  {% if publication.illustration %}
+    <a class="diagram" href="{{ publication.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ publication.illustration | relative_url }}" width="360" height="230" alt="" loading="lazy">
+    </a>
+  {% endif %}
+  <div class="paper-copy">
+    <p class="byline">
+      {% assign venue = publication.short_venue | default: publication.venue %}
+      {% assign year = publication.year | append: '' %}
+      <span>{{ venue }}{% unless venue contains year %} {{ year }}{% endunless %}</span>
+      {% if publication.status %}<span>{{ publication.status }}</span>{% endif %}
+    </p>
+    {% if include.compact %}
+      <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
+    {% else %}
+      <h2><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h2>
+    {% endif %}
+    {% include authors.html authors=publication.authors %}
+    {% unless include.compact %}<p class="summary">{{ publication.summary }}</p>{% endunless %}
+    <div class="resources">
+      <a href="{{ publication.url | relative_url }}">Overview {% include icon.html name="right" %}</a>
+      {% include resources.html pub=publication %}
+    </div>
   </div>
 </article>

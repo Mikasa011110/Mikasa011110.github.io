@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" width="360" height="230">
+  <defs>
+    <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M0 0V4" stroke="#3b4739" stroke-width="1.1"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#e6e9d9" d="M0 0H360V230H0Z"/>
+  <g fill="#fffdf2" stroke="#343731" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">
+    <!-- A request for a drink -->
+    <path d="M57 101C3 81 22 22 88 26c64 4 64 68 1 79l-39 18Z" fill="url(#shade)"/>
+    <path d="M52 96C-2 76 17 17 83 21c64 4 64 68 1 79l-39 18Z"/>
+    <path fill="#96bdc3" d="M75 35c-4 15-29 31-12 44 8 7 23 6 28-5 6-14-11-24-16-39Z"/>
+    <path d="M64 65q-1 6 5 9" fill="none" stroke="#fffdf2" stroke-width="3.6"/>
+    <path fill="none" stroke-dasharray="5 6" stroke-width="2.4" stroke="#b2432f" d="M49 140C0 189 128 224 145 173c14-39-54-39-41 6 10 34 88-1 85-57"/>
+    <path fill="none" stroke="#b2432f" stroke-width="2.8" d="m181 131 8-11 8 10"/>
+    <!-- Objects on a shelf -->
+    <path d="M149 99 226 60l114 57-76 39Z" fill="#fff9e6"/>
+    <path d="M149 99v8l115 58 76-39v-9l-76 39Z" fill="#d3b78e"/>
+    <path d="M264 156v9"/>
+    <path d="M202 84v-8q-9-22-3-33t9-12V16h15v16q11 9 10 23t-2 28q-11 9-29 1Z" fill="#a4b694"/>
+    <path d="M208 27q8 3 15 0m-23 23q12 6 33 0m-32 18q17 6 31 0" fill="none"/>
+    <ellipse cx="215.5" cy="16" rx="8" ry="3" fill="#647955"/>
+    <path d="M205 41q-4 5-2 13" stroke="#fffdf2" fill="none"/>
+    <path d="M302 99c22-11 22 22 3 25-16 4-29-14-21-23q6-7 18-2Z" fill="#94a985"/>
+    <path d="M301 103q-1-9 5-15m-6 9q-12 0-13-9 10-1 13 9Z" fill="#788866"/>
+    <ellipse cx="248" cy="113" rx="30" ry="10" fill="url(#shade)" stroke="none"/>
+    <path d="M260 91q27-11 20 6-5 11-23 12l1-6q15-2 16-9-1-3-13 2Z" fill="#cd6447"/>
+    <path d="M221 79q2 20 5 33c3 8 29 11 34-1l5-32Z" fill="#cd6447"/>
+    <ellipse cx="243" cy="79" rx="22" ry="8"/>
+    <path d="M227 90l3 17" stroke="#f1b3a0" stroke-width="3"/>
+    <path d="m248 58 3-14m6 17 12-14m-3 22 12-6" stroke="#b2432f" stroke-width="2.4"/>
+    <path d="M217 63h-10v10m58-10h11v11m-59 48h-10v-10m59 10h10v-11" stroke="#b2432f" stroke-width="2.4" fill="none"/>
+  </g>
+  <path d="M0 0H360V230H0Z" filter="url(#grain)" opacity=".12"/>
+</svg>

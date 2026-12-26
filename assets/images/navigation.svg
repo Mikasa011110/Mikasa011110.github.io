@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" width="360" height="230">
+  <defs>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+      <path d="M0 0V3" stroke="#504940" stroke-width=".75"/>
+    </pattern>
+    <pattern id="grid" width="36" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 0 36 18M0 18 36 0" stroke="#645843" opacity=".32" stroke-width=".65"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#f0e9da" d="M0 0H360V230H0Z"/>
+  <g stroke="#37332d" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.55" fill="#fbf7ea">
+    <!-- Cutaway room and floor -->
+    <path fill="#ded4bf" d="m28 144 146 73 158-79v5l-158 79-146-73z"/>
+    <path d="m28 144 158-79 146 73-158 79z"/>
+    <path fill="url(#grid)" d="m28 144 158-79 146 73-158 79z"/>
+    <path d="M28 144V85L186 6l146 73v59l-5-2V82L186 12 33 88v54Z"/>
+    <path fill="#eee4ce" d="M33 88 186 12v53L33 142Z"/>
+    <path fill="#f9f5e9" d="M186 12 327 82v54L186 65Z"/>
+    <path d="M28 85l5 3m294-6 5-3M33 137l153-77 141 70" fill="none" stroke-width="1"/>
+    <path fill="#c1c8bd" d="M84 73 146 42v32L84 105Z"/>
+    <path d="m84 101 58-29V44l4-2v32l-62 31ZM113 59l4-2v30l-4 1Z"/>
+    <path d="m88 83 8-12m-7 18 6-10m29-14 4-6" stroke="white" fill="none"/>
+    <path d="m81 105 65-33 5 3-65 33z"/>
+    <!-- A print on the wall -->
+    <path d="m235 49 38 19v25l-38-19z"/>
+    <path d="m239 71 9-8 9 12 5-4 7 13Z" fill="#b2b9a5" stroke-width="1.1"/>
+    <circle cx="259" cy="67" r="3.4" stroke="none" fill="#c64930"/>
+    <!-- Low cabinet -->
+    <path d="M47 139v-23l61-30 23 11v23l-61 31z"/>
+    <path fill="#d4b78d" d="M47 116l23 11v24l-23-12Z"/>
+    <path d="m70 127 61-30m-32 16v23m-23-4 8-4m21-11 8-4"/>
+    <path d="m83 109 15-8 10 5v3l-15 8-10-5Zm0 0 10 5 15-8M93 114v3" fill="#c45a41"/>
+    <!-- Sofa -->
+    <path d="m166 111 95 48 57-29-92-47Z" fill="url(#hatch)" stroke="none"/>
+    <path d="m184 102 1 12 6 3 1-11m66 37 1 10 6 3 1-12m32-22v12l5-3v-11" fill="#60574c"/>
+    <path d="m177 95 39-19 91 45v11l-39 20-91-45Z" fill="#cdc7b8"/>
+    <path d="M211 87V65q0-6 6-7l4-2q3-1 7 1l76 38q5 3 5 8v21l-12 6Z" fill="#ded6c5"/>
+    <path d="m214 60 80 40q4 2 4 8v21M298 104l10-5" fill="none"/>
+    <path d="m215 88 1-19q1-5 6-2l32 16q3 1 3 5l-2 21ZM256 109l2-21q0-5 6-2l24 12q6 3 5 10l-1 19Z"/>
+    <path d="m183 96 30-13 79 39-31 16Z"/>
+    <path d="m188 98 27-13q1-1 5 1l29 14q4 2 2 6l-26 13-37-15zm37 20 2-6 26-12 35 17-26 17Z"/>
+    <path d="m190 97 36 18m1-3-3 10m4-9 35 18" fill="none"/>
+    <path d="M176 98V86q0-4 4-6l29-14q6-2 9 4v11l-33 17v4Z"/>
+    <path d="m178 82 6 3 1 13m-1-13 33-16"/>
+    <path d="M258 143v-12q0-5 5-8l33-16q6-3 11 3v13l-39 20v5Z" fill="#eee8d9"/>
+    <path d="m261 125 7 4v14m0-14 38-19"/>
+    <!-- Potted plant -->
+    <path d="M142 84l4 17q9 5 17 0l3-17Z" fill="#c67957"/>
+    <ellipse cx="154" cy="84" rx="12" ry="4"/>
+    <path d="M154 86q-8-17-18-20m18 19q0-20 4-31m-4 30q7-16 18-17M155 75q-4-16-11-19" fill="none"/>
+    <path fill="#87957b" d="M146 73q-13 0-16-10 13-1 16 10ZM149 64q-10-2-10-14 10 3 10 14ZM156 63q-2-14 10-19 0 12-10 19ZM161 73q4-14 19-10-8 10-19 10ZM158 81q10-8 19 0-11 5-19 0Z"/>
+    <!-- Robot path and sensing cone -->
+    <path d="M92 152q32-21 47-20c26 0 29 20 13 25s-5 18 29 15" fill="none" stroke="#c1432b" stroke-dasharray="5 5" stroke-width="2.6"/>
+    <path d="m87 150 10 4m-8 3 6-10" stroke="#c1432b" stroke-width="2.5"/>
+    <path d="m194 155 15-36 34 18z" fill="#d75032" fill-opacity=".14" stroke="#bc412b" stroke-dasharray="3 4"/>
+    <ellipse cx="190" cy="177" rx="27" ry="10" stroke="none" fill="url(#hatch)"/>
+    <path d="M163 163v10a24 11 0 0 0 48 0v-10" fill="#625e52"/>
+    <ellipse cx="187" cy="163" rx="24" ry="11"/>
+    <path d="M170 164v-6h34v6a17 7 0 1 1-34 0Z" fill="#d0593e"/>
+    <ellipse cx="187" cy="158" rx="17" ry="7" fill="#eb805d"/>
+    <path d="M184 158v-19h6v19q-3 2-6 0Z"/>
+    <path d="m175 138 14-7 10 5v9l-14 7-10-5Z"/>
+    <path d="m185 152 14-7v-9l-14 7Z" fill="#474238"/>
+    <path d="m175 138 10 5"/>
+    <circle cx="189" cy="145" r="1.6" stroke="none"/>
+    <circle cx="195" cy="142" r="1.6" stroke="none"/>
+  </g>
+  <path d="M0 0H360V230H0Z" filter="url(#grain)" opacity=".12"/>
+</svg>

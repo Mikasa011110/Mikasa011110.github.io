@@ -4,132 +4,76 @@ layout: default
 {% assign p = site.data.profile %}
 {% assign current_lang = page.lang | default: 'en' %}
 {% assign t = site.data.i18n[current_lang] %}
-<section class="hero-section">
-  <div class="container hero-grid">
-    <div class="hero-photo-wrap">
-      <img class="hero-photo" src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}">
-      <div class="photo-caption">{{ p.location }}</div>
-    </div>
-    <div class="hero-copy">
-      <p class="eyebrow">{{ p.headline }}</p>
-      <h1>{{ p.name }}</h1>
-      <p class="hero-tagline">{{ p.tagline }}</p>
-      <p class="hero-intro">I am currently completing an MSc in Artificial Intelligence at <strong>The University of Manchester</strong>, following a BSc in Computer Science at the <strong>University of Liverpool</strong>. My work sits at the intersection of robotics, embodied intelligence, and learning.</p>
-      {% include social-buttons.html %}
-      <a class="email-link" href="mailto:{{ p.email }}">{{ p.email }}</a>
-      <div class="phd-notice"><span class="notice-dot"></span><p>{{ p.phd_notice }}</p></div>
-    </div>
+<section class="intro" aria-labelledby="name">
+  <div class="bio">
+    <h1 id="name">{{ p.name }}<span class="seal" lang="zh-Hans">{{ p.chinese_name }}</span></h1>
+    <p>I’m an <strong>AI and robotics researcher</strong> from {{ p.location }}. {{ p.tagline }}</p>
+    <p>I worked on embodied AI and robot learning at the University of Manchester’s <a class="inline" href="{{ '/blogs/corolab-research-experience/' | relative_url }}">Cognitive Robotics Lab</a>.</p>
+    {% if p.phd_notice %}
+      <p class="notice">
+        <svg aria-hidden="true" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+          <path d="m15 2-2 24M2 13l24 2M6 5l16 18M5 21 23 7"/>
+        </svg>
+        {{ p.phd_notice }}
+      </p>
+    {% endif %}
+    {% include social-buttons.html %}
   </div>
+  {% include snapshots.html %}
 </section>
 
-<section class="section">
-  <div class="container split-section">
+<section class="chapter">
+  <div class="section-head">
+    <h2>{{ t.sections.selected_publications }}</h2>
+    <a class="more" href="{{ '/publications/' | relative_url }}">{{ t.actions.all_publications }} {% include icon.html name="right" %}</a>
+  </div>
+  {% assign pubs = site.pages | where: "content_type", "publication" | sort: "order" %}
+  {% for pub in pubs limit:2 %}{% include publication-card.html pub=pub compact=true %}{% endfor %}
+</section>
+
+<section class="chapter split">
+  <h2>{{ t.sections.research_interests }}</h2>
+  <div class="questions">
+    {% for topic in p.research_interests %}
+      <h3>{{ topic.title }}</h3>
+      <p>{{ topic.description }}</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="chapter split">
+  <h2>{{ t.sections.education }}</h2>
+  <dl class="degrees">
+    {% for item in p.education %}
     <div>
-      <p class="section-kicker">Background</p>
-      <h2>{{ t.sections.education }}</h2>
+      <dt>{{ item.institution }}</dt>
+      <dd class="dates">{{ item.period }}</dd>
+      <dd>{{ item.degree }} · {{ item.location }}</dd>
+      {% if item.note %}<dd class="note">{{ item.note }}</dd>{% endif %}
     </div>
-    <div class="timeline">
-      {% for item in p.education %}
-      <article class="timeline-item">
-        <div class="timeline-date">{{ item.period }}</div>
-        <div>
-          <h3>{{ item.degree }}</h3>
-          <p class="timeline-place">{{ item.institution }} · {{ item.location }}</p>
-          {% if item.note %}<p class="muted">{{ item.note }}</p>{% endif %}
-        </div>
-      </article>
-      {% endfor %}
-    </div>
+    {% endfor %}
+  </dl>
+</section>
+<section class="chapter split">
+  <h2>{{ t.sections.research_experience }}</h2>
+  <div class="lab">
+    {% assign lab = p.research_experience %}
+    <h3>{{ lab.lab }}</h3>
+    <p class="dates">{{ lab.period }} · {{ lab.institution }}</p>
+    <p>{{ lab.description }}</p>
+    <p>The lab is led by {{ lab.pi }}. {{ lab.thanks }}</p>
+    {% assign lab_posts = site.pages | where: 'content_type', 'blog' | where_exp: 'post', "post.tags contains 'CoRoLab'" | sort: 'date' | reverse %}
+    {% for post in lab_posts limit:1 %}
+      <a class="more" href="{{ post.url | relative_url }}">{{ post.title | escape }} {% include icon.html name="right" %}</a>
+    {% endfor %}
   </div>
 </section>
-
-<section class="section section-tinted">
-  <div class="container research-experience-grid">
-    <div>
-      <p class="section-kicker">CoRoLab</p>
-      <h2>{{ t.sections.research_experience }}</h2>
-    </div>
-    <article class="experience-card">
-      <div class="experience-topline">
-        <span>{{ p.research_experience.period }}</span>
-        <span>{{ p.research_experience.institution }}</span>
-      </div>
-      <h3>{{ p.research_experience.lab }}</h3>
-      <p class="experience-focus">{{ p.research_experience.focus }}</p>
-      <p>{{ p.research_experience.description }}</p>
-      <dl class="mini-facts">
-        <div><dt>Principal Investigator</dt><dd>{{ p.research_experience.pi }}</dd></div>
-        <div><dt>Mentorship</dt><dd>{{ p.research_experience.thanks }}</dd></div>
-      </dl>
-    </article>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <p class="section-kicker">What I work on</p>
-        <h2>{{ t.sections.research_interests }}</h2>
-      </div>
-      <p class="section-lead">My central interest is how robots can build useful representations of the physical world and turn them into reliable actions.</p>
-    </div>
-    <div class="interest-grid">
-      {% for item in p.research_interests %}
-      <article class="interest-card">
-        <span class="card-index">0{{ forloop.index }}</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.description }}</p>
-        <p class="keywords">{{ item.keywords }}</p>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section section-tinted">
-  <div class="container">
-    <div class="section-heading compact-heading">
-      <div>
-        <p class="section-kicker">Research output</p>
-        <h2>{{ t.sections.selected_publications }}</h2>
-      </div>
-      <a class="text-arrow" href="{{ '/publications/' | relative_url }}">{{ t.actions.all_publications }} →</a>
-    </div>
-    {% assign pubs = site.pages | where: "content_type", "publication" | sort: "order" %}
-    <div class="publication-list">
-      {% for pub in pubs limit:2 %}{% include publication-card.html pub=pub %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section" id="outside-research">
-  <div class="container">
-    <div class="section-heading personal-heading">
-      <div>
-        <p class="section-kicker">Beyond research</p>
-        <h2>{{ t.sections.interests }}</h2>
-      </div>
-      <p class="section-lead">A few things that keep me moving when I am away from the lab.</p>
-    </div>
-
-    <div class="personal-interest-grid">
-      <a class="personal-interest-card personal-interest-link" href="{{ '/volleyball/' | relative_url }}" aria-label="Read my volleyball story">
-        <span class="personal-interest-index">01</span>
-        <div>
-          <h3>Volleyball</h3>
-          <p>Playing since 2015, from school teams in Nanjing to the University of Liverpool men's first team.</p>
-        </div>
-        <span class="personal-interest-arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <article class="personal-interest-card">
-        <span class="personal-interest-index">02</span>
-        <div>
-          <h3>Strength training</h3>
-          <p>Training for consistency, recovery, and the simple satisfaction of getting a little stronger over time.</p>
-        </div>
-      </article>
-    </div>
+<section class="chapter outside" id="outside-research">
+  <a href="{{ '/volleyball/' | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ '/volleyball/nfls-xianlin.jpg' | relative_url }}" width="1080" height="810" alt="" loading="lazy">
+  </a>
+  <div>
+    <h2>{{ t.sections.interests }}</h2>
+    <p>I’ve played volleyball since 2015, from my school team in Nanjing to the University of Liverpool men’s first team. I also enjoy strength training.</p>
+    <a class="more" href="{{ '/volleyball/' | relative_url }}">My volleyball story {% include icon.html name="right" %}</a>
   </div>
 </section>

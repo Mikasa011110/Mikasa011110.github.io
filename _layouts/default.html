@@ -1,10 +1,28 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign en_url = page.url | remove_first: '/zh' %}
+{% assign zh_url = en_url | prepend: '/zh' %}
+{% assign alternate_url = zh_url %}
+{% assign alternate_lang = 'zh-Hans' %}
+{% assign display_name = site.data.profile.name %}
+{% if lang == 'zh' %}
+  {% assign alternate_url = en_url %}
+  {% assign alternate_lang = 'en' %}
+  {% assign display_name = site.data.profile.chinese_name %}
+{% endif %}
+{% assign alternate = site.pages | where: 'url', alternate_url | first %}
 <!doctype html>
-<html lang="{{ page.lang | default: 'en' }}">
+<html lang="{{ t.html_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ page.description | default: page.summary | default: site.description | escape }}">
-  <title>{% if page.title and page.nav != 'home' %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}{% if page.nav == 'home' %} · {{ site.data.profile.headline | escape }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: page.summary | default: t.description | default: site.description | escape }}">
+  <title>{% if page.title and page.nav != 'home' %}{{ page.title | escape }} · {% endif %}{{ display_name | escape }}{% if page.nav == 'home' %} · {{ t.headline | default: site.data.profile.headline | escape }}{% endif %}</title>
+  {% if alternate %}
+    <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+    <link rel="alternate" hreflang="zh-Hans" href="{{ zh_url | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
+  {% endif %}
   <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}">
@@ -17,7 +35,7 @@
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </head>
 <body id="top">
-  <a href="#main" class="skip">Skip to content</a>
+  <a href="#main" class="skip">{{ t.accessibility.skip }}</a>
   {% include header.html %}
   <main id="main" class="wrap">{{ content }}</main>
   {% include footer.html %}

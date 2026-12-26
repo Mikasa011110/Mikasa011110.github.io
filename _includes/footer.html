@@ -1,5 +1,5 @@
 <footer class="wrap colophon">
-  <span>© {{ 'now' | date: '%Y' }} {{ site.data.profile.name }}</span>
+  <span>© {{ 'now' | date: '%Y' }} {{ display_name }}</span>
   <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
-  <a href="#top">Back to top {% include icon.html name="up" %}</a>
+  <a href="#top">{{ t.actions.back_top }} {% include icon.html name="up" %}</a>
 </footer>

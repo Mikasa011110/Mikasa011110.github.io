@@ -1,55 +1,53 @@
 ---
 layout: default
 ---
+{% assign t = site.data.i18n[page.lang] %}
 <article class="volleyball">
   <header class="court-intro">
     <div>
       <h1>{{ page.title }}</h1>
-      <p>I started playing at school in Nanjing in 2015 and kept playing through university in Suzhou and Liverpool.</p>
-      <p>I usually play outside hitter, but I’ve also played libero. I like seeing a rally from both positions. As a hitter I’m looking for a gap in the block. As a libero I’m watching the hitter, trying to read where the ball will land.</p>
+      {% for paragraph in page.intro %}<p>{{ paragraph }}</p>{% endfor %}
     </div>
     <figure>
-      <img src="{{ '/volleyball/hero.jpg' | relative_url }}" width="1706" height="1279" alt="A plush highland cow resting against a yellow and blue volleyball on court">
+      <img src="{{ '/volleyball/hero.jpg' | relative_url }}" width="1706" height="1279" alt="{{ page.hero_alt | escape }}">
     </figure>
   </header>
 
   <section class="chapter court">
     <div>
       <p class="dates">2015–2021</p>
-      <h2>Nanjing</h2>
-      <p>I joined the men’s team at Nanjing Foreign Language School in 2015 and became captain the following year.</p>
-      <p>From 2017 to 2021, I captained the team at NFLS Xianlin Campus. We regularly played in the Nanjing Sunshine Sports Volleyball Competition.</p>
+      <h2>{{ page.nanjing.city }}</h2>
+      {% for paragraph in page.nanjing.text %}<p>{{ paragraph }}</p>{% endfor %}
     </div>
     <figure>
-      <img src="{{ '/volleyball/nfls-xianlin.jpg' | relative_url }}" width="1080" height="810" loading="lazy" alt="Number 10 attacking at the net at NFLS Xianlin Campus">
-      <figcaption>NFLS Xianlin Campus</figcaption>
+      <img src="{{ '/volleyball/nfls-xianlin.jpg' | relative_url }}" width="1080" height="810" loading="lazy" alt="{{ page.nanjing.alt | escape }}">
+      <figcaption>{{ page.nanjing.caption }}</figcaption>
     </figure>
   </section>
   <section class="chapter court">
     <div>
       <p class="dates">2021–2023</p>
-      <h2>Suzhou</h2>
-      <p>At Xi’an Jiaotong–Liverpool University, I captained the men’s volleyball team and helped run the club’s training sessions.</p>
-      <p>Some of my strongest memories are from practice, getting to know how each teammate calls for the ball under pressure.</p>
+      <h2>{{ page.suzhou.city }}</h2>
+      {% for paragraph in page.suzhou.text %}<p>{{ paragraph }}</p>{% endfor %}
     </div>
     <figure>
-      <img src="{{ '/volleyball/xjtlu-team.jpg' | relative_url }}" width="841" height="631" loading="lazy" alt="The university team together on an outdoor volleyball court at night">
-      <figcaption>Our team at XJTLU</figcaption>
+      <img src="{{ '/volleyball/xjtlu-team.jpg' | relative_url }}" width="841" height="631" loading="lazy" alt="{{ page.suzhou.alt | escape }}">
+      <figcaption>{{ page.suzhou.caption }}</figcaption>
     </figure>
   </section>
   <section class="chapter court">
     <div>
       <p class="dates">2023–2025</p>
-      <h2>Liverpool</h2>
-      <p>I played two seasons for the University of Liverpool men’s first team. Learning to read a new set of teammates was one of the most memorable parts of moving to the UK.</p>
-      <a class="more" href="{{ '/' | relative_url }}#outside-research">{% include icon.html name="left" %} Back to home</a>
+      <h2>{{ page.liverpool.city }}</h2>
+      {% for paragraph in page.liverpool.text %}<p>{{ paragraph }}</p>{% endfor %}
+      <a class="more" href="{{ t.prefix | append: '/' | relative_url }}#outside-research">{% include icon.html name="left" %} {{ t.actions.back_home }}</a>
     </div>
     <figure>
-      <video controls playsinline preload="none" poster="{{ '/volleyball/liverpool-poster.jpg' | relative_url }}" aria-label="University of Liverpool volleyball footage">
+      <video controls playsinline preload="none" poster="{{ '/volleyball/liverpool-poster.jpg' | relative_url }}" aria-label="{{ page.liverpool.alt | escape }}">
         <source src="{{ '/volleyball/liverpool-web.mp4' | relative_url }}" type="video/mp4">
-        <a href="{{ '/volleyball/liverpool-web.mp4' | relative_url }}">Open the MP4 directly</a>
+        <a href="{{ '/volleyball/liverpool-web.mp4' | relative_url }}">{{ page.liverpool.video_link }}</a>
       </video>
-      <figcaption>University of Liverpool</figcaption>
+      <figcaption>{{ page.liverpool.caption }}</figcaption>
     </figure>
   </section>
 </article>

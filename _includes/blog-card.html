@@ -1,13 +1,16 @@
+{% assign post_path = include.post.url | prepend: t.prefix %}
+{% assign local_post = site.pages | where: 'url', post_path | first | default: include.post %}
+{% assign post_link = local_post.url | relative_url %}
 <article class="entry">
   {% if include.post.cover_image %}
-    <a href="{{ include.post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <a href="{{ post_link }}" tabindex="-1" aria-hidden="true">
       <img src="{{ include.post.cover_image | relative_url }}" alt="">
     </a>
   {% endif %}
   <div>
-    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time>
-    <h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h2>
-    <p>{{ include.post.summary }}</p>
-    <a class="more" href="{{ include.post.url | relative_url }}">Read post {% include icon.html name="right" %}</a>
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: t.date_format }}</time>
+    <h2><a href="{{ post_link }}">{{ local_post.title | escape }}</a></h2>
+    <p>{{ local_post.summary }}</p>
+    <a class="more" href="{{ post_link }}">{{ t.actions.read }} {% include icon.html name="right" %}</a>
   </div>
 </article>

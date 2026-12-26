@@ -4,17 +4,25 @@ layout: default
 {% assign p = site.data.profile %}
 {% assign current_lang = page.lang | default: 'en' %}
 {% assign t = site.data.i18n[current_lang] %}
+{% assign bio = p[current_lang] | default: p %}
+{% assign lab_url = '/blogs/corolab-research-experience/' | prepend: t.prefix | relative_url %}
+{% assign volleyball_url = '/volleyball/' | prepend: t.prefix | relative_url %}
 <section class="intro" aria-labelledby="name">
   <div class="bio">
-    <h1 id="name">{{ p.name }}<span class="seal" lang="zh-Hans">{{ p.chinese_name }}</span></h1>
-    <p>I’m an <strong>AI and robotics researcher</strong> from {{ p.location }}. {{ p.tagline }}</p>
-    <p>I worked on embodied AI and robot learning at the University of Manchester’s <a class="inline" href="{{ '/blogs/corolab-research-experience/' | relative_url }}">Cognitive Robotics Lab</a>.</p>
-    {% if p.phd_notice %}
+    <h1 id="name" lang="en">{{ p.name }}<span class="seal" lang="zh-Hans">{{ p.chinese_name }}</span></h1>
+    {% if current_lang == 'zh' %}
+      <p>我是{{ p.chinese_name }}，来自南京，研究<strong>人工智能与机器人</strong>。在陌生的房间里，机器人怎样找到指定的物品，又该在什么时候停下？</p>
+      <p>在曼彻斯特大学读硕士期间，我在<a class="inline" href="{{ lab_url }}">认知机器人实验室</a>（CoRoLab）研究具身智能和机器人学习。</p>
+    {% else %}
+      <p>I’m an <strong>AI and robotics researcher</strong> from {{ p.location }}. {{ p.tagline }}</p>
+      <p>I worked on embodied AI and robot learning at the University of Manchester’s <a class="inline" href="{{ lab_url }}">Cognitive Robotics Lab</a>.</p>
+    {% endif %}
+    {% if bio.phd_notice and bio.phd_notice != '' %}
       <p class="notice">
         <svg aria-hidden="true" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
           <path d="m15 2-2 24M2 13l24 2M6 5l16 18M5 21 23 7"/>
         </svg>
-        {{ p.phd_notice }}
+        {{ bio.phd_notice }}
       </p>
     {% endif %}
     {% include social-buttons.html %}
@@ -25,7 +33,7 @@ layout: default
 <section class="chapter">
   <div class="section-head">
     <h2>{{ t.sections.selected_publications }}</h2>
-    <a class="more" href="{{ '/publications/' | relative_url }}">{{ t.actions.all_publications }} {% include icon.html name="right" %}</a>
+    <a class="more" href="{{ '/publications/' | prepend: t.prefix | relative_url }}">{{ t.actions.all_publications }} {% include icon.html name="right" %}</a>
   </div>
   {% assign pubs = site.pages | where: "content_type", "publication" | sort: "order" %}
   {% for pub in pubs limit:2 %}{% include publication-card.html pub=pub compact=true %}{% endfor %}
@@ -34,7 +42,7 @@ layout: default
 <section class="chapter split">
   <h2>{{ t.sections.research_interests }}</h2>
   <div class="questions">
-    {% for topic in p.research_interests %}
+    {% for topic in bio.research_interests %}
       <h3>{{ topic.title }}</h3>
       <p>{{ topic.description }}</p>
     {% endfor %}
@@ -44,11 +52,12 @@ layout: default
   <h2>{{ t.sections.education }}</h2>
   <dl class="degrees">
     {% for item in p.education %}
+    {% assign study = item[current_lang] | default: item %}
     <div>
-      <dt>{{ item.institution }}</dt>
+      <dt>{{ study.institution }}</dt>
       <dd class="dates">{{ item.period }}</dd>
-      <dd>{{ item.degree }} · {{ item.location }}</dd>
-      {% if item.note %}<dd class="note">{{ item.note }}</dd>{% endif %}
+      <dd>{{ study.degree }} · {{ study.location }}</dd>
+      {% if study.note %}<dd class="note">{{ study.note }}</dd>{% endif %}
     </div>
     {% endfor %}
   </dl>
@@ -56,24 +65,30 @@ layout: default
 <section class="chapter split">
   <h2>{{ t.sections.research_experience }}</h2>
   <div class="lab">
-    {% assign lab = p.research_experience %}
+    {% assign lab = p.research_experience[current_lang] | default: p.research_experience %}
     <h3>{{ lab.lab }}</h3>
-    <p class="dates">{{ lab.period }} · {{ lab.institution }}</p>
+    <p class="dates">{{ p.research_experience.period }} · {{ lab.institution }}</p>
     <p>{{ lab.description }}</p>
-    <p>The lab is led by {{ lab.pi }}. {{ lab.thanks }}</p>
+    <p>{% if lab.pi %}The lab is led by {{ lab.pi }}. {% endif %}{{ lab.thanks }}</p>
     {% assign lab_posts = site.pages | where: 'content_type', 'blog' | where_exp: 'post', "post.tags contains 'CoRoLab'" | sort: 'date' | reverse %}
     {% for post in lab_posts limit:1 %}
-      <a class="more" href="{{ post.url | relative_url }}">{{ post.title | escape }} {% include icon.html name="right" %}</a>
+      {% assign post_path = post.url | prepend: t.prefix %}
+      {% assign local_post = site.pages | where: 'url', post_path | first | default: post %}
+      <a class="more" href="{{ local_post.url | relative_url }}">{{ local_post.title | escape }} {% include icon.html name="right" %}</a>
     {% endfor %}
   </div>
 </section>
 <section class="chapter outside" id="outside-research">
-  <a href="{{ '/volleyball/' | relative_url }}" tabindex="-1" aria-hidden="true">
+  <a href="{{ volleyball_url }}" tabindex="-1" aria-hidden="true">
     <img src="{{ '/volleyball/nfls-xianlin.jpg' | relative_url }}" width="1080" height="810" alt="" loading="lazy">
   </a>
   <div>
     <h2>{{ t.sections.interests }}</h2>
-    <p>I’ve played volleyball since 2015, from my school team in Nanjing to the University of Liverpool men’s first team. I also enjoy strength training.</p>
-    <a class="more" href="{{ '/volleyball/' | relative_url }}">My volleyball story {% include icon.html name="right" %}</a>
+    {% if current_lang == 'zh' %}
+      <p>我从 2015 年开始打排球，从南京的校队一路打到了利物浦大学男排一队。平时我也喜欢做力量训练。</p>
+    {% else %}
+      <p>I’ve played volleyball since 2015, from my school team in Nanjing to the University of Liverpool men’s first team. I also enjoy strength training.</p>
+    {% endif %}
+    <a class="more" href="{{ volleyball_url }}">{{ t.actions.volleyball }} {% include icon.html name="right" %}</a>
   </div>
 </section>

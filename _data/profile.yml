@@ -11,22 +11,43 @@ google_scholar: "https://scholar.google.co.uk/citations?user=hQEDejMAAAAJ&hl=en"
 
 phd_notice: "I’m looking to start a PhD in 2027."
 
+zh:
+  location: "中国南京"
+  phd_notice: "我正在寻找 2027 年入学的博士机会。"
+  research_interests:
+    - title: "世界模型"
+      description: "背对一张桌子时，我们依然知道它在哪儿。机器人能不能通过视觉、听觉和触觉，建立类似的空间认知？我也想了解视觉语言动作模型如何利用这些信息来指导行动。"
+    - title: "强化学习"
+      description: "机器人在房间另一头就能看到杯子，可它得走多近才能把杯子拿起来？我想弄清楚，用 PPO 或 DQN 训练的智能体是怎么学会在合适的时机前进或停下的。"
+
 snapshots:
   - src: "/blogs/corolab-research-experience/pictures/2.jpg"
     alt: "Kanwei with a humanoid robot at the Cognitive Robotics Lab"
     caption: "CoRoLab, Manchester"
+    zh:
+      alt: "我和认知机器人实验室的人形机器人合影"
+      caption: "曼彻斯特，CoRoLab"
     position: "50% 78%"
   - src: "/blogs/corolab-research-experience/pictures/1.jpg"
     alt: "Kanwei beside a robot arm and a camera rig in the lab"
     caption: "At the lab bench"
+    zh:
+      alt: "我在实验台旁，身后是机械臂和相机支架"
+      caption: "在实验台旁"
     position: "53% 50%"
   - src: "/blogs/corolab-research-experience/pictures/3-web.jpg"
     alt: "The research group outside the University of Manchester"
     caption: "Manchester, UK"
+    zh:
+      alt: "我们在曼彻斯特大学校园里的合影"
+      caption: "曼彻斯特大学"
     position: "50% 85%"
   - src: "/volleyball/nfls-xianlin.jpg"
     alt: "A volleyball attack at NFLS Xianlin Campus"
     caption: "On court, Nanjing"
+    zh:
+      alt: "南京外国语学校仙林分校的排球比赛，队员正在网前进攻"
+      caption: "南京，排球场上"
     position: "60% 50%"
 
 education:
@@ -34,15 +55,28 @@ education:
     institution: "The University of Manchester"
     period: "2025–2026"
     location: "Manchester, UK"
+    zh:
+      degree: "人工智能硕士"
+      institution: "曼彻斯特大学"
+      location: "英国曼彻斯特"
   - degree: "BSc Computer Science"
     institution: "University of Liverpool"
     period: "2023–2025"
     location: "Liverpool, UK"
+    zh:
+      degree: "计算机科学学士"
+      institution: "利物浦大学"
+      location: "英国利物浦"
   - degree: "Information and Computing Science"
     institution: "Xi’an Jiaotong–Liverpool University"
     period: "2021–2023"
     location: "Suzhou, China"
     note: "Completed the first two years before transferring to the University of Liverpool."
+    zh:
+      degree: "信息与计算科学"
+      institution: "西交利物浦大学"
+      location: "中国苏州"
+      note: "在这里完成本科前两年的学习，随后转入利物浦大学。"
 
 research_experience:
   lab: "Cognitive Robotics Lab (CoRoLab)"
@@ -51,6 +85,11 @@ research_experience:
   pi: "Prof. Angelo Cangelosi"
   description: "My projects ranged from spatial reasoning and object navigation to robot manipulation. I became particularly interested in the gap between a robot understanding a request and carrying it out reliably."
   thanks: "I am especially grateful to Dr. Fangjun Li and Dr. Zhegong Shangguan for their guidance and mentorship."
+  zh:
+    lab: "认知机器人实验室（CoRoLab）"
+    institution: "曼彻斯特大学"
+    description: "我在这里做过空间推理、目标物体导航和机器人操作方面的研究。让我尤其好奇的是，机器人明明听懂了人的请求，为什么有时还是做不到？"
+    thanks: "实验室由 Angelo Cangelosi 教授主持。特别感谢 Fangjun Li 博士和 Zhegong Shangguan 博士在研究中给我的指导。"
 
 research_interests:
   - title: "World models"

@@ -1,7 +1,10 @@
 {% assign publication = include.pub %}
+{% assign pub_path = publication.url | prepend: t.prefix %}
+{% assign local_pub = site.pages | where: 'url', pub_path | first | default: publication %}
+{% assign pub_link = local_pub.url | relative_url %}
 <article class="paper{% if include.compact %} compact{% endif %}">
   {% if publication.illustration %}
-    <a class="diagram" href="{{ publication.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <a class="diagram" href="{{ pub_link }}" tabindex="-1" aria-hidden="true">
       <img src="{{ publication.illustration | relative_url }}" width="360" height="230" alt="" loading="lazy">
     </a>
   {% endif %}
@@ -10,17 +13,17 @@
       {% assign venue = publication.short_venue | default: publication.venue %}
       {% assign year = publication.year | append: '' %}
       <span>{{ venue }}{% unless venue contains year %} {{ year }}{% endunless %}</span>
-      {% if publication.status %}<span>{{ publication.status }}</span>{% endif %}
+      {% if publication.status %}<span>{{ t.status[publication.status] | default: publication.status }}</span>{% endif %}
     </p>
     {% if include.compact %}
-      <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
+      <h3><a href="{{ pub_link }}">{{ local_pub.title | escape }}</a></h3>
     {% else %}
-      <h2><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h2>
+      <h2><a href="{{ pub_link }}">{{ local_pub.title | escape }}</a></h2>
     {% endif %}
     {% include authors.html authors=publication.authors %}
-    {% unless include.compact %}<p class="summary">{{ publication.summary }}</p>{% endunless %}
+    {% unless include.compact %}<p class="summary">{{ local_pub.summary }}</p>{% endunless %}
     <div class="resources">
-      <a href="{{ publication.url | relative_url }}">Overview {% include icon.html name="right" %}</a>
+      <a href="{{ pub_link }}">{{ t.actions.overview }} {% include icon.html name="right" %}</a>
       {% include resources.html pub=publication %}
     </div>
   </div>

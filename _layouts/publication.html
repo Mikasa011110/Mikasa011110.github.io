@@ -1,19 +1,23 @@
 ---
 layout: default
 ---
+{% assign t = site.data.i18n[page.lang] %}
+{% assign source_url = page.url | remove_first: '/zh' %}
+{% assign pub = site.pages | where: 'url', source_url | first %}
 <article class="detail">
-  <a class="back" href="{{ '/publications/' | relative_url }}">{% include icon.html name="left" %} Publications</a>
+  <a class="back" href="{{ '/publications/' | prepend: t.prefix | relative_url }}">{% include icon.html name="left" %} {{ t.nav.publications }}</a>
   <header>
-    <p class="byline"><span>{{ page.year }}</span>{% if page.status %}<span>{{ page.status }}</span>{% endif %}</p>
+    <p class="byline"><span>{{ pub.year }}</span>{% if pub.status %}<span>{{ t.status[pub.status] | default: pub.status }}</span>{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
-    {% include authors.html authors=page.authors %}
-    <p class="venue">{{ page.venue }}</p>
-    <div class="resources">{% include resources.html pub=page %}</div>
+    {% if page.lang == 'zh' %}<p class="original-title" lang="en">{{ pub.title | escape }}</p>{% endif %}
+    {% include authors.html authors=pub.authors %}
+    <p class="venue" lang="en">{{ pub.venue }}</p>
+    <div class="resources">{% include resources.html pub=pub %}</div>
   </header>
   <div class="study">
     <div class="prose">{{ content }}</div>
-    {% if page.illustration %}
-      <img src="{{ page.illustration | relative_url }}" alt="" width="360" height="230">
+    {% if pub.illustration %}
+      <img src="{{ pub.illustration | relative_url }}" alt="" width="360" height="230">
     {% endif %}
   </div>
 </article>

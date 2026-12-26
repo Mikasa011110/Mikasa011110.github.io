@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign t = site.data.i18n[page.lang] %}
 <header class="page-title"><h1>{{ page.title }}</h1></header>
 {% assign posts = site.pages | where: "content_type", "blog" | sort: "date" | reverse %}
 {% for post in posts %}{% include blog-card.html post=post %}{% endfor %}

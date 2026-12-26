@@ -3,6 +3,14 @@
   const theme = document.querySelector('[data-theme-toggle]');
   const menu = document.querySelector('[data-menu-toggle]');
   const nav = document.querySelector('#navigation');
+  const language = document.querySelector('.language');
+
+  if (language) {
+    const target = language.getAttribute('href');
+    const syncAnchor = () => language.setAttribute('href', target + location.hash);
+    syncAnchor();
+    window.addEventListener('hashchange', syncAnchor);
+  }
 
   theme.hidden = false;
   theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
